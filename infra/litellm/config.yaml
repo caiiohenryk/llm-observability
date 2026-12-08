@@ -1,0 +1,25 @@
+model_list:
+  - model_name: qwen3-1.7b
+    litellm_params:
+      model: ollama_chat/qwen3:1.7b
+      api_base: os.environ/OLLAMA_API_BASE
+      # O LiteLLM traduz reasoning_effort "none" para think=false no Ollama.
+      reasoning_effort: "none"
+    model_info:
+      supports_function_calling: true
+
+  - model_name: qwen3-1.7b-thinking
+    litellm_params:
+      model: ollama_chat/qwen3:1.7b
+      api_base: os.environ/OLLAMA_API_BASE
+      reasoning_effort: "medium"
+    model_info:
+      supports_function_calling: true
+
+litellm_settings:
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
